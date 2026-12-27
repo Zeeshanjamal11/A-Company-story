@@ -1,0 +1,82 @@
+# Environment variables & secrets (GitHub / Vercel / Render / TiDB Cloud)
+.env
+.env.*
+!.env.example
+*.local
+.secrets/
+
+# TiDB Cloud / database TLS certificates, credentials & local dumps
+*.pem
+*.crt
+*.key
+*.pfx
+*.p12
+ca-cert*
+tidb*.json
+*.sql.gz
+*.sql.bz2
+*.dump
+*.bak
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Hosting & deployment platform metadata (Vercel / Render / Netlify)
+.vercel/
+.render/
+.netlify/
+render.yaml.local
+vercel.json.local
+
+# Node.js dependencies, build outputs & caches (future tooling / tests)
+node_modules/
+dist/
+build/
+out/
+.cache/
+.turbo/
+.next/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python (in case optional Part B Excel scripts are added later)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+*.xlsx
+*.xlsm
+!docs/*.xlsx
+
+# Logs & temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+
+# OS & editor files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Keep sample dataset committed intentionally
+!data/filings.json

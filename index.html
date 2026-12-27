@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';">
+  <meta name="description" content="Turn raw company filings JSON into a clear, audited corporate story with revenue and profit charts, gaps, and data-quality checks. Runs privately in your browser.">
+  <title>FileSure — Company Filings Story</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238B3EA8'/%3E%3Crect x='7' y='7' width='5' height='5' rx='1' fill='%23fff'/%3E%3Crect x='14' y='7' width='5' height='5' rx='1' fill='%23fff' opacity='.85'/%3E%3Crect x='21' y='7' width='4' height='5' rx='1' fill='%23fff' opacity='.6'/%3E%3Crect x='7' y='14' width='5' height='5' rx='1' fill='%23fff' opacity='.8'/%3E%3Crect x='14' y='14' width='5' height='5' rx='1' fill='%23fff'/%3E%3Crect x='7' y='21' width='5' height='4' rx='1' fill='%23fff' opacity='.9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Skip to main story</a>
+
+  <header id="app-header" class="app-header" role="banner"></header>
+
+  <section id="data-loader-panel" class="loader-panel" hidden aria-label="Load another company filings file">
+    <div class="container loader-inner">
+      <div class="loader-head">
+        <div>
+          <h2 class="loader-title">Load another company's filings</h2>
+          <p id="loader-limit-note" class="loader-sub">Processed solely on your device.</p>
+        </div>
+        <button type="button" id="btn-close-loader" class="btn btn--outline">Close</button>
+      </div>
+
+      <div class="loader-grid">
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-zone-icon" aria-hidden="true">↑</div>
+          <p class="drop-zone-title">Drop a JSON file here</p>
+          <p class="drop-zone-hint">or choose one from your phone or computer</p>
+          <label for="json-file-input" class="btn btn--primary file-pick-label">Choose .json file</label>
+          <input type="file" id="json-file-input" class="sr-only" accept=".json,application/json,text/plain">
+        </div>
+
+        <div class="paste-box">
+          <label for="json-paste-input" class="paste-label">Or paste JSON directly</label>
+          <textarea id="json-paste-input" class="paste-textarea mono" rows="6" placeholder='{ "company": "Example Pvt Ltd", "filings": [ ... ] }' spellcheck="false"></textarea>
+          <div class="paste-actions">
+            <button type="button" id="btn-analyse-paste" class="btn btn--primary">Analyse pasted JSON</button>
+            <button type="button" id="btn-clear-paste" class="btn btn--outline">Clear</button>
+            <button type="button" id="btn-reset-sample" class="btn btn--ghost">Reset sample</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div id="app-banners" class="banners-region"></div>
+  </div>
+
+  <main id="app-main" class="main-content" tabindex="-1"></main>
+
+  <footer class="app-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <strong>Assumptions &amp; data integrity</strong>
+        <p>Financial years run April to March. Units convert strictly as rupees ×1, lakhs ×1,00,000, and crores ×1,00,00,000; unknown units are never converted. Source data is never edited, deleted, estimated, or auto-corrected.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Privacy</strong>
+        <p>Files and pasted text are read locally in your browser with no server uploads (<code>connect-src 'none'</code>). Sample figures for Tarangini Packaging Private Limited are entirely fictional.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#problems-section" class="fab-quick" id="fab-findings" aria-label="Jump to data quality findings" title="Jump to findings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      <path d="M12 8v4"></path>
+      <path d="M12 16h.01"></path>
+    </svg>
+  </a>
+
+  <div class="page-drop-overlay" aria-hidden="true">
+    <div class="page-drop-box">Drop JSON file to analyse locally</div>
+  </div>
+
+  <!-- Ordered classic scripts: work on file://, GitHub Pages, Vercel, Netlify, and any static host -->
+  <script src="src/config/settings.js"></script>
+  <script src="src/utils/format.js"></script>
+  <script src="src/utils/dom.js"></script>
+  <script src="src/data/sample-filings.js"></script>
+  <script src="src/layers/load.js"></script>
+  <script src="src/layers/validate.js"></script>
+  <script src="src/layers/analyse.js"></script>
+  <script src="src/components/charts.js"></script>
+  <script src="src/layers/present.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
